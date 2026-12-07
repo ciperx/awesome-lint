@@ -64,4 +64,14 @@ describe('rules › header-image', () => {
 			},
 		]);
 	});
+
+	it('header image - the Awesome badge is not a header image', async () => {
+		const messages = await lint({config, filename: 'test/fixtures/header-image/success-badge-only.md'});
+		assert.deepEqual(messages, []);
+	});
+
+	it('header image - an html badge is not a header image', async () => {
+		const messages = await lint({config, filename: 'test/fixtures/header-image/success-badge-inline.md'});
+		assert.deepEqual(messages, []);
+	});
 });
