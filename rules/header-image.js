@@ -42,6 +42,11 @@ const headerImageRule = lintRule('remark-lint:awesome-header-image', (ast, file)
 		for (const child of node.children) {
 			if (child.type === 'image') {
 				images.push({node: child, source: child.url});
+			} else if (child.type === 'html') {
+				// `<img>` placed inline in the heading line itself.
+				for (const source of htmlImageSources(child.value)) {
+					images.push({node: child, source});
+				}
 			}
 		}
 	});

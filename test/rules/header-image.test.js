@@ -37,4 +37,31 @@ describe('rules › header-image', () => {
 		const messages = await lint({config, filename: 'test/fixtures/header-image/success-none.md'});
 		assert.deepEqual(messages, []);
 	});
+
+	it('header image - html image inline in the heading', async () => {
+		const messages = await lint({config, filename: 'test/fixtures/header-image/error-inline-h1.md'});
+		assert.deepEqual(messages, [
+			{
+				line: 1,
+				ruleId: 'awesome-header-image',
+				message: 'Header image must be an SVG or a high-DPI raster image (for example `@2x`), not `media/header.png`',
+			},
+		]);
+	});
+
+	it('header image - svg inline in the heading is fine', async () => {
+		const messages = await lint({config, filename: 'test/fixtures/header-image/success-inline-h1.md'});
+		assert.deepEqual(messages, []);
+	});
+
+	it('header image - markdown image in the heading', async () => {
+		const messages = await lint({config, filename: 'test/fixtures/header-image/error-md-h1.md'});
+		assert.deepEqual(messages, [
+			{
+				line: 1,
+				ruleId: 'awesome-header-image',
+				message: 'Header image must be an SVG or a high-DPI raster image (for example `@2x`), not `media/header.png`',
+			},
+		]);
+	});
 });
